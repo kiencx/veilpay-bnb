@@ -1,0 +1,134 @@
+/*
+ * VeilPay design tokens. Custom properties only, plus the reduced-motion override.
+ * Imported once per entry: site.tsx (public site + app), main.tsx (playground), fund.ts (fund.html).
+ * Contrast notes are WCAG 2.x ratios against the surface named in the comment.
+ */
+:root {
+  /* Brand */
+  --navy: #0b1220;            /* sidebar, receipt header, playground header */
+  --navy-2: #16213a;          /* hover on navy */
+  --navy-3: #1f2c45;          /* raised control on navy */
+  --navy-active: #123334;     /* active item on navy (asserted in e2e) */
+  --ink: #101828;             /* body text · 17.75 on white */
+  --ink-2: #253349;           /* labels, strong secondary · 12.74 on white */
+  --muted: #526176;           /* secondary text · 6.31 white, 5.98 bg */
+  --subtle: #667085;          /* placeholder, tertiary · 4.97 white */
+  --text-disabled: #5f6b7d;   /* disabled text · 4.77 on --disabled-bg */
+  --teal: #0f766e;            /* brand action, links · 5.47 white, 5.19 bg */
+  --teal-hover: #0b5c55;      /* · 7.85 with white text */
+  --teal-500: #2a8c82;        /* secondary graphic fill */
+  --teal-300: #99d6cd;        /* hover border */
+  --teal-200: #c8ebe5;        /* soft border */
+  --teal-100: #e3f5f1;        /* ghost hover · teal text 4.85 */
+  --teal-50: #f0faf8;         /* tint surface · teal text 5.14 */
+  --mint: #a2f8db;            /* only with dark text or on navy · 15.14 on navy */
+  --mint-ink: #073f33;        /* text on mint */
+  --mint-on-navy: #95eddb;    /* active text on --navy-active · 9.95 */
+  --on-navy: #c7d0de;         /* text on navy · 12.04 */
+  --on-navy-muted: #93a4bc;   /* captions on navy · 7.38 */
+
+  /* Surfaces and lines */
+  --bg: #f7f9fc;              /* app background */
+  --surface: #ffffff;         /* cards, paper */
+  --surface-2: #f4f6f9;       /* inset panels · muted text 5.82 */
+  --disabled-bg: #eef1f5;
+  --line: #e4e7ec;            /* dividers (decorative) */
+  --line-strong: #d0d7e0;     /* button outline (text identifies the control) */
+  --input-border: #8592a3;    /* form field boundary · 3.16 white, 3.00 bg */
+  --scrim: rgb(11 18 32 / .55);
+
+  /* Status: fg is text-safe on its own bg (≥4.5:1); solid is for icons/graphics (≥3:1) */
+  --ok-fg: #047857;     --ok-bg: #ecfdf3;     --ok-line: #abefc6;     --ok-solid: #079455;   /* paid in full · 5.20 */
+  --warn-fg: #93370d;   --warn-bg: #fffaeb;   --warn-line: #fedf89;   --warn-solid: #b54708; /* partial, shortfall · 7.21 */
+  --err-fg: #b42318;    --err-bg: #fef3f2;    --err-line: #fecdca;    --err-solid: #d92d20;  /* error · 6.05 */
+  --info-fg: #24437f;   --info-bg: #eff4ff;   --info-line: #c7d7fe;   --info-solid: #2f5fb3; /* progress, info · 8.72 */
+  --sim-fg: #3e4c63;    --sim-bg: #f2f4f7;    --sim-line: #98a2b3;                            /* simulation · 7.88 */
+  --rec-fg: #0b5c55;    --rec-bg: #e6f6f3;    --rec-line: #99d6cd;                            /* recorded testnet run · 7.04 */
+  --live-fg: var(--mint); --live-bg: var(--navy);                                              /* connected wallet · 15.14 */
+
+  /* Typography */
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Manrope Variable", "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --fs-hero: clamp(2.375rem, 1.5rem + 3.2vw, 4.25rem);     /* 38 → 68 */
+  --fs-display: clamp(1.875rem, 1.3rem + 1.9vw, 2.75rem); /* 30 → 44, section titles */
+  --fs-h1: clamp(1.625rem, 1.1rem + 1.4vw, 2rem);         /* app H1 26 → 32 */
+  --fs-h2: 1.25rem;     /* 20 */
+  --fs-h3: 1.0625rem;   /* 17 */
+  --fs-lead: 1.125rem;  /* 18 */
+  --fs-body: 1rem;      /* 16 */
+  --fs-sm: .9375rem;    /* 15 */
+  --fs-label: .875rem;  /* 14 */
+  --fs-xs: .8125rem;    /* 13 */
+  --fs-caption: .75rem; /* 12, uppercase mono eyebrow */
+  --lh-tight: 1.08;
+  --lh-heading: 1.2;
+  --lh-snug: 1.4;
+  --lh-body: 1.55;
+  --lh-relaxed: 1.68;
+  --tracking-display: -.045em;
+  --tracking-heading: -.03em;
+  --tracking-tight: -.012em;
+  --tracking-caps: .1em;
+
+  /* Spacing (4/8/12/16/24/32/48, plus section rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Shape */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-btn: 10px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --tap: 44px;          /* minimum touch target */
+  --control-h: 44px;    /* buttons and inputs */
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / .05);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / .04), 0 1px 3px rgb(16 24 40 / .05);
+  --shadow-md: 0 2px 4px -2px rgb(16 24 40 / .05), 0 6px 14px -4px rgb(16 24 40 / .07);
+  --shadow-lg: 0 4px 8px -4px rgb(16 24 40 / .05), 0 16px 32px -8px rgb(16 24 40 / .12);
+  --shadow-xl: 0 24px 64px -12px rgb(11 18 32 / .32);
+  --shadow-brand: 0 1px 2px rgb(15 118 110 / .2), 0 6px 16px -4px rgb(15 118 110 / .32);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / .14);
+
+  /* Focus: override --focus-color on dark surfaces with --focus-on-dark */
+  --focus-color: #0f766e;     /* 5.47 white, 5.19 bg */
+  --focus-on-dark: #2dd4bf;   /* 10.06 navy, 7.28 navy-active */
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur: 200ms;
+  --dur-slow: 220ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Layers */
+  --z-raised: 1;
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-overlay: 40;
+  --z-skip: 50;
+
+  /* Layout */
+  --frame-max: 1200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms }
+  *, ::before, ::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}

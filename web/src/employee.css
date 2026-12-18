@@ -1,0 +1,62 @@
+.employee-lookup {
+  display: grid; align-items: end; gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr) minmax(185px, .4fr) auto;
+}
+.employee-account { color: var(--muted); font-size: var(--fs-label) }
+.employee-identities, .employee-amounts { margin: 0; font-size: var(--fs-label) }
+.employee-identities { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-5) }
+.employee-identities dt, .employee-amounts dt { color: var(--muted) }
+.employee-identities dd, .employee-amounts dd { margin: 0; overflow-wrap: anywhere }
+/* Block so that text-wrap: balance applies: a full address wraps into even halves, never a stray short tail. */
+.employee-identities code { display: block; word-break: break-all; text-wrap: balance }
+.employee-amounts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5);
+  padding-block: var(--space-5); margin-top: var(--space-5); border-top: 1.5px dashed var(--line-strong);
+}
+.employee-amounts dd { font: 650 var(--fs-lead)/1.5 var(--font-body); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em; margin-top: var(--space-1) }
+.employee-amounts svg { color: var(--teal) }
+.employee-slot { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit }
+.employee-slot:empty { position: absolute }
+.employee-portal .employee-block { margin-top: var(--space-3); color: var(--muted); font-size: var(--fs-xs) }
+.pay-hero .text-link { color: var(--mint-on-navy); --focus-color: var(--focus-on-dark) }
+.employee-history .section-title p { margin-top: var(--space-1) }
+.employee-history .empty { min-height: 140px }
+.employee-found { list-style: none; margin: var(--space-3) 0 0; padding: 0 }
+.employee-found li {
+  display: grid; grid-template-columns: 12em minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-4);
+  padding: var(--space-1) var(--space-2); margin-inline: calc(-1 * var(--space-2)); border-top: 1px solid var(--line);
+}
+.employee-found li > .text-link:first-child { justify-content: start; font-size: var(--fs-body) }
+.employee-found li:has([aria-current]) { background: var(--teal-50); border-radius: var(--radius-sm) }
+.employee-found [aria-current] > svg { display: none }
+.employee-found [aria-current]::after { content: "Open" / ""; flex-shrink: 0; white-space: nowrap; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--teal); color: white; font-size: var(--fs-caption) }
+.employee-employer { min-width: 0; color: var(--muted); font-size: var(--fs-xs) }
+.employee-print { display: none }
+@media (max-width: 760px) {
+  .employee-lookup { grid-template-columns: minmax(0, 1fr) auto }
+  .employee-lookup label:first-child { grid-column: 1 / -1 }
+  .employee-identities { grid-template-columns: minmax(0, 1fr); gap: var(--space-1) }
+  .employee-identities dd + dt { margin-top: var(--space-2) }
+  .employee-found li { grid-template-columns: minmax(0, 1fr) auto }
+  .employee-employer { grid-column: 1 / -1; grid-row: 2; padding-bottom: var(--space-2) }
+  .employee-employer .addr-full { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+  .employee-employer .addr-short { display: inline }
+}
+@media (max-width: 560px) {
+  .employee-lookup, .employee-amounts { grid-template-columns: minmax(0, 1fr) }
+  .employee-amounts { gap: var(--space-3) }
+  .employee-amounts div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px }
+  .employee-amounts dd { margin-top: 0; font-size: var(--fs-body) }
+  .employee-history .pay-line:last-child { gap: var(--space-2) }
+  .employee-history .pay-line:last-child button { flex-grow: 1 }
+}
+@media print {
+  /* The ordinary browser Print command must never include the employee screen. */
+  body:has(.employee-portal) #root { display: none }
+  .employee-print { display: block; padding: 6mm; break-inside: avoid }
+  .employee-print h1 { margin: 12px 0 28px }
+  .employee-print .employee-amounts { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .employee-print .employee-amounts dd { font-size: 11pt }
+  .employee-print p { font-size: 10pt }
+  .employee-print > div { margin: 22px 0; border-block: 1px solid var(--line) }
+}

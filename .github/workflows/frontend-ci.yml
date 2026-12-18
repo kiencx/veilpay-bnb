@@ -1,0 +1,56 @@
+name: Frontend CI
+
+on:
+  push:
+    paths:
+      - 'web/**'
+      - 'deployments/**'
+      - '.github/workflows/frontend-ci.yml'
+  pull_request:
+    paths:
+      - 'web/**'
+      - 'deployments/**'
+      - '.github/workflows/frontend-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Lint, Typecheck, Unit, Build & E2E
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests (Vitest)
+        run: npm test
+
+      - name: Production build (Vite)
+        run: npm run build
+
+      - name: Ensure Chrome is installed for Playwright
+        run: npx playwright install chrome --with-deps
+
+      - name: End-to-end tests (Playwright Chrome)
+        run: npm run test:e2e -- --workers=3

@@ -1,0 +1,25 @@
+{
+  "name": "veilpay-contracts",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/forge.mjs build",
+    "test": "node scripts/forge.mjs test",
+    "fmt:check": "node scripts/forge.mjs fmt --check"
+  },
+  "dependencies": {
+    "@fhevm/solidity": "0.14.9",
+    "@openzeppelin/confidential-contracts": "0.5.3",
+    "@openzeppelin/contracts": "5.6.1",
+    "encrypted-types": "0.0.4"
+  },
+  "devDependencies": {
+    "@fhevm/forge": "0.14.2",
+    "@foundry-rs/forge": "1.7.1",
+    "forge-std": "https://codeload.github.com/foundry-rs/forge-std/tar.gz/refs/tags/v1.11.0"
+  },
+  "overrides": {
+    "@openzeppelin/confidential-contracts": {
+      "@fhevm/solidity": "0.14.9"
+    }
+  }
+}

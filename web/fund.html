@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/veil.svg" type="image/svg+xml"><title>Test token setup · VeilPay</title>
+</head>
+<body>
+<header class="fund-top"><a class="brand" href="/" aria-label="VeilPay home"><img src="/veil.svg" alt="" width="32" height="32">VeilPay</a>
+<nav aria-label="Back to"><a href="/app/treasury">← Treasury</a><a href="/app/payroll">Payroll</a><a href="/playground#lab">Transfer lab</a></nav></header>
+<main>
+<small>BSC TESTNET · 97 · PUBLIC TOKEN SETUP</small><h1>Prepare test tokens</h1>
+<p class="lead">Three public steps turn test USDCMock into confidential cUSDCMock for payroll. Mint, approve and wrap are ordinary token transactions anyone can see on BscScan. They are not salary transfers and pay no one.</p>
+<section class="wallet" aria-label="Wallet">
+<div><span class="label">Sender wallet</span><strong id="account">No wallet connected</strong><p id="balance"></p></div>
+<button id="connect">Connect or refresh</button>
+</section>
+<p id="next" class="next">Next: connect a test wallet on BSC Testnet (97).</p>
+<section class="activity" aria-label="Activity">
+<p id="status" role="status">Connect on chain 97 to begin.</p><a id="tx" rel="noreferrer" target="_blank"></a><div hidden id="recovery"><p>Check your wallet history for an unresolved request. Do not repeat a pending transaction.</p><button id="reconciled">I checked wallet history</button></div>
+</section>
+<ol class="steps" aria-label="Funding steps">
+<li id="step-mint" data-state="wallet"><span class="num" aria-hidden="true">1</span>
+<div><h2>Mint 10 USDCMock</h2><p>Creates public test USDCMock in this wallet.</p><span class="state">Needs wallet</span></div>
+<button disabled id="mint">Mint 10</button></li>
+<li id="step-approve" data-state="wallet"><span class="num" aria-hidden="true">2</span>
+<div><h2>Approve the wrapper</h2><p>Allow the <a href="https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78">Zama wrapper</a> to spend exactly 10 USDCMock.</p><span class="state">Needs wallet</span></div>
+<button disabled id="approve">Approve 10</button></li>
+<li id="step-wrap" data-state="wallet"><span class="num" aria-hidden="true">3</span>
+<div><h2>Wrap into cUSDCMock</h2><p>Convert 10 USDCMock into confidential test tokens for this account.</p><span class="state">Needs wallet</span></div>
+<button disabled id="wrap">Wrap 10</button></li>
+</ol>
+<p class="gas"><strong>Gas:</strong> each step is one transaction paid in test BNB (tBNB) on chain 97, confirmed separately in your wallet. Use a disposable test account. If a transaction is pending, check its explorer link before trying again.</p>
+<p class="after"><strong>After wrapping:</strong> <a href="/app/treasury">decrypt the balance in Treasury</a>, then <a href="/app/payroll/new">create a payroll</a>.</p>
+</main>
+<script type="module" src="/src/fund.ts"></script></body></html>

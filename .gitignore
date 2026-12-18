@@ -1,0 +1,33 @@
+node_modules/
+dist/
+out/
+cache/
+artifacts/
+coverage/
+broadcast/
+.env*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.log
+*.tsbuildinfo
+.DS_Store
+playwright-report/
+test-results/
+
+# Local MetaMask QA contains wallet addresses and decrypted screenshots.
+/docs/qa/claude-metamask/
+
+# Local release materials and project handoffs
+.vercel/
+/AGENTS.md
+/submission/
+/docs/qa/
+/docs/ANTIGRAVITY*.md
+/docs/DECISIONS.md
+/docs/HANDOFF.md
+/docs/PROGRESS.md
+/docs/MASTER_PLAN.md
+/docs/UI_UX_UPGRADE_PLAN.md
+/docs/UX_PREVIEW.*

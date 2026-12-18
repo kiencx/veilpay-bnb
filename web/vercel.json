@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!index\\.html$|fund\\.html$|assets/|veil\\.svg$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

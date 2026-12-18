@@ -1,0 +1,126 @@
+/* /docs only (lazy chunk). Values come from tokens.css; shared cards live in site.css. */
+.docs-page { padding-block: clamp(40px, 5vw, 72px) 80px; display: grid; gap: var(--space-6) }
+.docs-hero { max-width: 780px }
+.docs-hero h1 { margin: var(--space-4) 0 var(--space-3); font-size: var(--fs-display) }
+.docs-hero p { font-size: var(--fs-body); line-height: 1.7 }
+
+/* Contents beside the sections on wide screens, a compact list above them on small screens. */
+.docs-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-6); align-items: start }
+.docs-toc { position: sticky; top: var(--space-5) }
+.docs-toc ol { display: grid; gap: 2px; margin: var(--space-3) 0 0; padding: 0; list-style: none; counter-reset: toc; border-left: 2px solid var(--line) }
+.docs-toc li { counter-increment: toc }
+.docs-toc a {
+  display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); margin-left: -2px; padding: 0 var(--space-3);
+  border-left: 2px solid transparent; color: var(--ink-2); font-size: var(--fs-label); font-weight: 600;
+}
+.docs-toc a::before { content: counter(toc, decimal-leading-zero); font: 600 var(--fs-caption)/1 var(--font-mono); color: var(--muted) }
+.docs-toc a:hover { color: var(--teal); border-left-color: var(--teal); background: var(--teal-50) }
+.docs-content { display: grid; gap: var(--space-5); min-width: 0 }
+.docs-section { scroll-margin-top: var(--space-4) }
+.docs-section h2 { display: flex; align-items: center; gap: 10px; margin: var(--space-2) 0 var(--space-4); font-size: 1.375rem }
+.docs-section h2 svg { color: var(--teal); width: 22px; height: 22px; flex: none }
+.docs-section .docs-lead { max-width: 720px; margin-bottom: var(--space-4) }
+
+/* Four-step flow diagram: numbered nodes joined by arrows. */
+.docs-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); margin: 0; padding: 0; list-style: none }
+.docs-flow li {
+  position: relative; display: grid; align-content: start; gap: 6px; padding: 20px var(--space-4) var(--space-4);
+  border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface-2);
+}
+.docs-flow li:not(:last-child)::after {
+  content: ""; position: absolute; top: 38px; right: calc(-1 * var(--space-5) + 4px); width: calc(var(--space-5) - 8px); height: 2px; background: var(--teal-300);
+}
+.docs-flow li:not(:last-child)::before {
+  content: ""; position: absolute; top: 34px; right: calc(-1 * var(--space-5) + 3px); width: 8px; height: 8px;
+  border-top: 2px solid var(--teal-300); border-right: 2px solid var(--teal-300); transform: rotate(45deg);
+}
+.docs-flow-num {
+  position: absolute; top: var(--space-3); right: var(--space-3); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--navy); color: var(--mint); font: 700 var(--fs-caption)/1 var(--font-body);
+}
+.docs-flow-icon { width: 36px; height: 36px; padding: 8px; border-radius: var(--radius-sm); color: var(--teal); background: var(--teal-100); box-shadow: inset 0 0 0 1px var(--teal-200) }
+.docs-flow-where { margin-top: var(--space-2); font: 650 var(--fs-caption)/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--teal) }
+.docs-flow strong { font: 750 var(--fs-body)/1.3 var(--font-heading); letter-spacing: -.015em; color: var(--ink) }
+.docs-flow-text { font-size: var(--fs-xs); line-height: 1.55; color: var(--muted) }
+.docs-details { margin-top: var(--space-5); border-top: 1px solid var(--line) }
+.docs-details summary { display: flex; align-items: center; min-height: var(--tap); padding-top: var(--space-2); color: var(--teal); font-size: var(--fs-label); font-weight: 650; cursor: pointer }
+.docs-steps { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) }
+.docs-steps li { padding: 20px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line) }
+.docs-steps strong { display: block; font: 750 var(--fs-body)/1.35 var(--font-heading); margin-bottom: var(--space-2); color: var(--ink) }
+.docs-steps code { overflow-wrap: anywhere }
+
+/* Role permission matrix: a table on wide screens, one group per role on small screens. */
+.docs-table { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--fs-label) }
+.docs-table th, .docs-table td { padding: var(--space-3) 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+.docs-table thead th { font-size: var(--fs-caption); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 650; border-bottom-color: var(--line-strong) }
+.docs-table tbody th { font-weight: 550; color: var(--ink); width: 34% }
+.docs-access { display: inline-flex; align-items: start; gap: 6px; font-weight: 550; color: var(--ink-2) }
+.docs-access svg { flex: none; width: 16px; height: 16px; margin-top: 2px }
+.docs-access.decrypt svg { color: var(--teal) }
+.docs-access.own svg { color: var(--info-solid) }
+.docs-access.denied { color: var(--muted) }
+.docs-access.denied svg { color: var(--subtle) }
+.docs-access.public svg { color: var(--warn-solid) }
+.docs-matrix-roles { display: none }
+.docs-role { padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2) }
+.docs-role + .docs-role { margin-top: var(--space-3) }
+.docs-role h3 { display: flex; align-items: center; gap: var(--space-2); font: 750 var(--fs-body)/1.3 var(--font-heading) }
+.docs-role h3 svg { width: 18px; height: 18px; color: var(--teal) }
+.docs-role > p { margin-top: 2px; font-size: var(--fs-xs) }
+.docs-role dl { margin: var(--space-3) 0 0 }
+.docs-role dl > div { padding: 10px 0; border-top: 1px solid var(--line) }
+.docs-role dt { font-size: var(--fs-xs); color: var(--muted) }
+.docs-role dd { margin: 2px 0 0; font-size: var(--fs-label) }
+
+.docs-callout {
+  margin-top: var(--space-5); padding: var(--space-4) 18px; border-radius: var(--radius-md); background: var(--warn-bg); border: 1px solid var(--warn-line);
+  display: flex; align-items: start; gap: var(--space-3); color: var(--warn-fg);
+}
+.docs-callout svg { flex: none; color: var(--warn-solid); margin-top: 2px }
+.docs-callout strong { display: block; margin-bottom: var(--space-1); color: #5c3406 }
+.docs-callout p { color: var(--warn-fg) }
+
+.docs-risks { display: grid; gap: 0; margin: 0; padding: 0; list-style: none }
+.docs-risks li { position: relative; padding: var(--space-3) 0 var(--space-3) 28px; border-top: 1px solid var(--line); font-size: var(--fs-label); line-height: 1.6; color: var(--muted) }
+.docs-risks li:first-child { border-top: 0; padding-top: 0 }
+.docs-risks li::before { content: ""; position: absolute; left: 4px; top: calc(var(--space-3) + 8px); width: 8px; height: 8px; border-radius: 2px; background: var(--warn-solid); transform: rotate(45deg) }
+.docs-risks li:first-child::before { top: 8px }
+.docs-risks strong { color: var(--ink) }
+.docs-risks code { overflow-wrap: anywhere }
+
+.docs-registry { display: grid; gap: 10px }
+.docs-registry > div {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px;
+  padding: var(--space-3) 0; border-top: 1px solid var(--line); font-size: var(--fs-label);
+}
+.docs-registry > div:first-child { border-top: 0; padding-top: 0 }
+.docs-registry span { font-weight: 550; color: var(--ink) }
+.docs-registry code { overflow-wrap: anywhere; word-break: break-all; text-wrap: balance }
+.docs-meta { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line) }
+.docs-meta-top { margin-bottom: var(--space-4) }
+
+@media (max-width: 1150px) {
+  .docs-flow { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .docs-flow li:nth-child(2)::after, .docs-flow li:nth-child(2)::before { display: none }
+}
+@media (max-width: 960px) {
+  .docs-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4) }
+  .docs-toc { position: static; padding: var(--space-4); border-radius: var(--radius-card); border: 1px solid var(--line); background: var(--surface) }
+  .docs-toc ol { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0 var(--space-3); border-left: 0 }
+  .docs-toc a { margin-left: 0; padding-inline: 0; border-left: 0 }
+  .docs-toc a:hover { background: none }
+}
+@media (max-width: 740px) {
+  .docs-matrix-table { display: none }
+  .docs-matrix-roles { display: block }
+  .docs-steps { grid-template-columns: 1fr }
+}
+@media (max-width: 560px) {
+  .docs-page { gap: var(--space-5) }
+  .docs-flow { grid-template-columns: minmax(0, 1fr); gap: var(--space-3) }
+  .docs-flow li::after, .docs-flow li::before { display: none }
+  .docs-flow li { grid-template-columns: 36px minmax(0, 1fr); column-gap: var(--space-3); padding: var(--space-4) }
+  .docs-flow-icon { grid-row: 1 / span 3 }
+  .docs-flow-where { margin-top: 0 }
+  .docs-flow strong, .docs-flow-text, .docs-flow-where { grid-column: 2 }
+}

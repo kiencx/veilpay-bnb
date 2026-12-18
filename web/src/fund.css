@@ -1,0 +1,126 @@
+/* fund.html: standalone funding page (no React, no Zama). Values come from tokens.css. */
+* { box-sizing: border-box }
+body {
+  position: relative; isolation: isolate; min-height: 100vh; margin: 0; background: var(--bg); color: var(--ink);
+  font: var(--fs-body)/var(--lh-body) var(--font-body); -webkit-font-smoothing: antialiased;
+}
+/* Payslip guilloche on the outer page edge only, never behind text. */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto auto; z-index: -1; width: min(40vw, 520px); height: min(50vh, 440px); pointer-events: none;
+  background: repeating-radial-gradient(ellipse at 100% 0, transparent 0 9px, rgb(15 118 110 / .09) 9px 10px);
+  mask-image: radial-gradient(ellipse at 100% 0, black 15%, transparent 68%);
+}
+a { color: var(--teal); text-underline-offset: 3px }
+a:hover { color: var(--teal-hover) }
+:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset) }
+h1, h2, p { margin: 0 }
+
+/* Top bar: brand home, then the way back to Treasury, Payroll and the Transfer lab. */
+.fund-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5);
+  max-width: 760px; margin: 0 auto; padding: var(--space-4) var(--space-5) 0;
+}
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); color: var(--ink); text-decoration: none; font: 800 1.25rem/1 var(--font-heading); letter-spacing: -.04em }
+.fund-top nav { display: flex; flex-wrap: wrap; gap: var(--space-1) }
+.fund-top nav a {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-3); border-radius: var(--radius-btn);
+  font-size: var(--fs-label); font-weight: 600; text-decoration: none; color: var(--ink-2);
+}
+.fund-top nav a:hover { color: var(--teal); background: var(--teal-50) }
+
+main { max-width: 760px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-8) }
+small { display: block; color: var(--teal); font: 650 var(--fs-caption)/1.4 var(--font-mono); letter-spacing: var(--tracking-caps) }
+h1 { margin: var(--space-3) 0; font: 800 clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem)/1.12 var(--font-heading); letter-spacing: -.04em }
+.lead { max-width: 640px; color: var(--muted) }
+
+/* Buttons */
+main button {
+  min-height: var(--control-h); padding: 10px 18px; border: 1px solid transparent; border-radius: var(--radius-btn);
+  color: white; background: var(--teal); box-shadow: var(--shadow-xs), var(--highlight);
+  font: 650 var(--fs-label)/1.25 var(--font-body); cursor: pointer; white-space: nowrap;
+}
+main button:hover:not(:disabled) { background: var(--teal-hover) }
+main button:disabled { color: var(--text-disabled); background: var(--disabled-bg); box-shadow: none; cursor: default }
+
+/* Wallet card */
+.wallet {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
+  margin-top: var(--space-5); padding: 20px var(--space-5); overflow-wrap: anywhere;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-sm);
+}
+.wallet > div { min-width: 0; flex: 1 1 280px }
+.label { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--muted) }
+#account { display: block; margin-top: 2px; font: 600 var(--fs-sm)/1.45 var(--font-body) }
+/* A full address that cannot fit wraps into even halves, never a stray short tail. */
+#account.address { font: 600 var(--fs-sm)/1.45 var(--font-mono); word-break: break-all; text-wrap: balance }
+#balance { margin-top: var(--space-1); color: var(--ink-2); font-size: var(--fs-label); font-variant-numeric: tabular-nums }
+#balance:empty { display: none }
+
+/* Stepper: one card per step with number, title, state and action. */
+.steps { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-md); overflow: hidden }
+.steps li {
+  position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
+  padding: 20px var(--space-5); border-top: 1px solid var(--line);
+}
+.steps li:first-child { border-top: 0 }
+.num {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line-strong);
+  background: var(--surface); color: var(--muted); font: 700 var(--fs-label)/1 var(--font-body);
+}
+.steps h2 { font: 750 var(--fs-body)/1.35 var(--font-heading); letter-spacing: -.015em }
+.steps p { margin-top: 2px; color: var(--muted); font-size: var(--fs-label) }
+.state {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-2); padding: 2px 10px 2px 8px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--ink-2);
+  font: 600 var(--fs-xs)/1.5 var(--font-body);
+}
+.state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--subtle) }
+li[data-state="ready"] { background: var(--teal-50) }
+li[data-state="ready"] .num { border-color: var(--teal); color: var(--teal) }
+li[data-state="ready"] .state { border-color: var(--teal-300); background: var(--surface); color: var(--teal-hover) }
+li[data-state="ready"] .state::before { background: var(--teal) }
+li[data-state="done"] .num { border-color: var(--teal); background: var(--teal); color: white }
+li[data-state="done"] .state { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok-fg) }
+li[data-state="done"] .state::before { content: "✓"; width: auto; height: auto; background: none; font-weight: 800 }
+li[data-state="pending"] .num, li[data-state="hold"] .num { border-color: var(--info-solid); color: var(--info-fg) }
+li[data-state="pending"] .state, li[data-state="hold"] .state { border-color: var(--info-line); background: var(--info-bg); color: var(--info-fg) }
+li[data-state="pending"] .state::before { background: var(--info-solid); animation: fund-pulse 1.2s var(--ease) infinite alternate }
+li[data-state="hold"] .state { border-color: var(--warn-line); background: var(--warn-bg); color: var(--warn-fg) }
+li[data-state="hold"] .state::before { background: var(--warn-solid) }
+@keyframes fund-pulse { to { opacity: .3 } }
+
+.next { margin-top: var(--space-4); font-weight: 600; color: var(--ink-2) }
+.next:empty { display: none }
+
+/* Live status, latest transaction and the pending-transaction hold. */
+.activity { margin-top: var(--space-3); overflow-wrap: anywhere }
+#status {
+  padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md);
+  background: var(--surface); color: var(--ink-2); font-size: var(--fs-label);
+}
+#tx { display: flex; align-items: center; min-height: var(--tap); margin-top: var(--space-3); overflow-wrap: anywhere; font: var(--fs-xs)/1.5 var(--font-mono) }
+#tx:empty { display: none }
+#recovery {
+  margin-top: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); border: 1px solid var(--warn-line);
+  border-radius: var(--radius-md); background: var(--warn-bg); color: var(--warn-fg);
+}
+#recovery p { margin: 0 0 var(--space-3); font-size: var(--fs-label) }
+#recovery[hidden] { display: none }
+
+.gas, .after { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-label) }
+.after { margin-top: var(--space-3); padding-top: 0; border-top: 0 }
+.gas strong, .after strong { color: var(--ink-2) }
+
+@media (prefers-reduced-motion: no-preference) {
+  main button, a, .steps li { transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease) }
+}
+@media (max-width: 560px) {
+  .fund-top { padding: var(--space-3) var(--space-4) 0 }
+  .fund-top nav { margin-left: -12px }
+  main { padding: var(--space-5) var(--space-4) var(--space-7) }
+  .wallet { padding: var(--space-4) }
+  .wallet button { width: 100% }
+  .steps li { grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-2) var(--space-3); padding: var(--space-4) }
+  .num { width: 32px; height: 32px }
+  .steps li button { grid-column: 2; justify-self: start }
+}

@@ -1,0 +1,56 @@
+/* Treasury: payroll funds first (confidential balance on the ink result panel, then operator access), public gas and tokens below. */
+.treasury-wallet { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: var(--space-2) }
+.treasury-foot { margin-top: var(--space-4); font-size: var(--fs-xs); color: var(--muted) }
+.treasury-contracts { display: grid; gap: 0; margin-top: var(--space-4) }
+.treasury-contracts .pay-line:first-child { margin-top: 0 }
+.treasury-operator-meta { margin-top: var(--space-3) }
+.treasury-warning { margin-top: var(--space-4) }
+.pay .treasury-next { margin-top: var(--space-3); font-size: var(--fs-label); color: var(--muted) }
+
+/* Confidential balance: same ink panel language as Paid / Salary. */
+.pay .treasury-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3) var(--space-5);
+  margin: var(--space-2) 0 0; padding: var(--space-5) var(--space-6);
+}
+.treasury-hero-main { display: grid; gap: var(--space-2); min-width: 0 }
+.treasury-amount {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); color: white;
+  font: 750 clamp(2rem, 1.4rem + 1.8vw, 2.75rem)/1.05 var(--font-heading); letter-spacing: -.035em; font-variant-numeric: tabular-nums lining-nums;
+}
+.treasury-amount small { font: 600 var(--fs-label)/1.4 var(--font-body); letter-spacing: 0; color: var(--on-navy-muted) }
+.treasury-locked { align-items: center; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); color: var(--on-navy) }
+.treasury-locked svg { width: 26px; height: 26px; color: var(--mint) }
+.pay .treasury-hero-main p { margin: 0; max-width: 560px; color: var(--on-navy); font-size: var(--fs-label) }
+.treasury-hero-action { justify-self: end }
+.treasury-hero .handle { grid-column: 1 / -1; margin-top: var(--space-1); padding-top: var(--space-2); border-top: 1px solid rgb(255 255 255 / .12) }
+.treasury-hero .handle summary { width: fit-content; color: var(--on-navy); font-size: var(--fs-xs); font-weight: 600; --focus-color: var(--focus-on-dark) }
+.treasury-hero .handle summary:hover { color: var(--mint) }
+.treasury-hero .handle summary svg:last-child { color: var(--on-navy-muted) }
+.treasury-hero .handle code { background: rgb(255 255 255 / .08); color: var(--on-navy) }
+.treasury-hero:focus { outline: none }
+.treasury-hero:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset) }
+
+/* Public gas and token balances. */
+.treasury-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) }
+.treasury-public {
+  display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: 20px;
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2);
+}
+.treasury-public > span { font-size: var(--fs-xs); font-weight: 600; color: var(--muted) }
+.treasury-public strong {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; color: var(--ink); overflow-wrap: anywhere;
+  font: 700 1.25rem/1.35 var(--font-body); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.015em;
+}
+.treasury-public small { font: 600 var(--fs-caption)/1.4 var(--font-mono); letter-spacing: 0; color: var(--muted) }
+.pay .treasury-public > p { margin: 0; font-size: var(--fs-xs) }
+
+@media (max-width: 690px) {
+  .pay .treasury-hero { grid-template-columns: minmax(0, 1fr); padding: var(--space-5) var(--space-4) var(--space-4) }
+  .treasury-hero-action { justify-self: stretch }
+  .treasury-hero-action .btn { width: 100% }
+  .treasury-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3) }
+  .treasury-public { padding: var(--space-4) }
+  .treasury-public strong { font-size: 1.05rem }
+}
+/* Full addresses that cannot fit wrap into even halves, never a stray short tail. */
+.treasury-operator-meta code, .treasury-contracts code { word-break: break-all; text-wrap: balance }
