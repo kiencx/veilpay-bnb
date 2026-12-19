@@ -171,3 +171,12 @@ Private UI assertions passed separately. Treasury before and after used each wal
 The signed grant and revoke receipts above remain historical evidence. A confirmed `OperatorSet` records the expiry for that grant. The token’s `isOperator` query returns only an active flag. Another tab can renew access without changing the flag observed at the next check.
 
 Vitest and Playwright simulated an external renewal. In the Chrome fixture, the local receipt listed 10:10 UTC. A renewal elsewhere kept access active past that time. Payroll and Treasury showed the last check separately from the tab’s receipt and left the current expiry unknown. An inactive check cleared the displayed receipt time. The fixture sent no transactions. This regression used no live wallet, new signature or testnet broadcast. See the [test plan](TEST_PLAN.md) for reproduction steps.
+
+## V2 design baseline • read-only replay, 18 Dec 2026
+
+Replayed the Phase 0 transfer above with check-transfer.mjs and the five 202701 calls with check-ui.mjs. V1 operator was inactive. On chain 97 near block 149217318, persistAllowed on the transfer event's actual handle returned true for the recipient and false for the test observer. isAllowedForDecryption returned false. This checks current ACL state only. The signed participant and observer decryption results above are historical. No V2 transfer claimed.
+Design review at BSC 97 block 149217494: read-only eth_call of cUSDCMock confidentialTransfer from the recorded employer to the V1 batch contract returned a nonzero handle with both the archived external proof and the existing balance handle. Dispatch compatibility only, no amount or persistent effect. A signer can send another deposit with the same proof. Never retry funding blindly.
+
+## V2 • isolated payroll vaults
+
+See [validation and limitations](V2_VALIDATION.md) and the [chain 97 receipt manifest](../deployments/97-vault.json). Independent of the V1 recordings above. Verify from the project root with `node web/scripts/check-vault.mjs` after installing frontend dependencies.

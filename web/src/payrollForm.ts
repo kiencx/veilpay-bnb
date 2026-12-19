@@ -93,9 +93,17 @@ export function prepareDraft(form: Form, account: Address): Draft {
 export const csvHeader = 'name,address,salary'
 export const csvTemplate = csvHeader + '\r\nExample (replace before import),0xREPLACE_WITH_TEST_WALLET_ADDRESS,0.10\r\n'
 export function readRoster(text: string, account: Address): Employee[] {
+  return parseRosterCsv(text, account, 3)
+}
+
+export function readVaultRoster(text: string, account: Address): Employee[] {
+  return parseRosterCsv(text, account, 100)
+}
+
+function parseRosterCsv(text: string, account: Address, limit: 3 | 100): Employee[] {
   const [header, ...lines] = text.replace(/^\uFEFF/, '').trimEnd().split(/\r?\n/)
   if (header.trim().toLowerCase() !== csvHeader) throw new UserError('Use the CSV template with columns name,address,salary.')
-  if (lines.length < 1 || lines.length > 3) throw new UserError('Include one to three employees below the CSV header.')
+  if (lines.length < 1 || lines.length > limit) throw new UserError(limit === 3 ? 'Include one to three employees below the CSV header.' : 'Include 1 to 100 employees below the CSV header.')
   const employees: Employee[] = []
   const seen = new Set<Address>()
   let sum = 0n

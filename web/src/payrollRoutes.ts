@@ -18,6 +18,7 @@ export function employerPage(path: string) {
 }
 
 export function pageTitle(path: string) {
+  if (path === '/app/vault') return 'Monthly vault'
   if (path === '/connect') return 'Connect wallet'
   if (path === newPayroll) return 'New payroll'
   if (path === employee) return 'Employee portal'

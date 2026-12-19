@@ -7,6 +7,18 @@
 
 ---
 
+## V2 · Monthly vaults
+
+Open [Monthly vault](https://veilpay-bnb.vercel.app/app/vault) to try V2 on BSC Testnet 97. The recorded video and the original batch workflow documented below remain available as V1. See the [design](docs/V2_DESIGN.md), [testnet measurements](docs/V2_VALIDATION.md) and [deployment manifest](deployments/97-vault.json). Run `node web/scripts/check-vault.mjs` with web dependencies installed to replay public receipts. Decryption requires the appropriate test wallet.
+
+V2 uses one vault per employer and month. Fund it directly without granting a treasury operator. Existing V1 permissions remain independent. Ten recipients were tested on chain in groups of three, three, three and one. Larger sizes up to 100 were simulated locally. This isolation adds setup costs and signatures. Do not pay the same roster in both versions.
+
+### Verify the result
+
+Start with the recorded 10-person run on the vault page. A short budget blocked all four groups. After a cap increase, seven recipients were paid. A top-up covered the final three and retrying all ten paid zero extra. The transaction links show public execution. Private reconciliation used authorized test wallets.
+
+To try a fresh period, connect a disposable test wallet, load an unused month, create a vault and import synthetic CSV rows. Review the decrypted roster before sealing. Fund with test cUSDCMock, settle each group and decrypt again. Check every remaining obligation before permanently closing, then sweep the surplus. Employees use the same page with the employer address and month.
+
 ## Why VeilPay?
 
 Paying a team on a public EVM chain exposes every employee's salary, every payroll total, and company burn rate to coworkers, competitors, and anyone with a block explorer.

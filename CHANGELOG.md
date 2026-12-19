@@ -2,6 +2,13 @@
 
 All notable milestones for the VeilPay BSC Testnet (chain 97) hackathon build.
 
+## V2 · 2026-12-19
+
+- Isolated each employer-month in a dedicated vault funded by direct transfer, with no treasury operator grant.
+- Added encrypted monthly budgets, grouped settlement, top-ups, retry, payslip lookup and surplus recovery at `/app/vault`.
+- Verified ten recipients on BSC Testnet and simulated up to 100 locally. See [gas and test evidence](docs/V2_VALIDATION.md).
+- Preserved the original V1 contracts, links and workflow.
+
 ## [0.1.0-rc.1] — 2026-12-17
 
 ### Phase 0 — Technical Validation & Single-Recipient Prototype

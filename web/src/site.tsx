@@ -144,7 +144,7 @@ function DocsFallback() {
 }
 
 export function renderSite(path: string) {
-  const workspace = path === '/app' || path === '/connect' || path === employee || employerPage(path)
+  const workspace = path === '/app/vault' || path === '/app' || path === '/connect' || path === employee || employerPage(path)
   const home = path === '/' || path === '/index.html'
   const documentation = path === docs
   if (documentation) document.title = 'Documentation · VeilPay'

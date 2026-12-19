@@ -1,0 +1,28 @@
+.v2 { max-width: 1000px; margin: auto; display: grid; gap: 20px; grid-template-columns: minmax(0,1fr); overflow-wrap:anywhere; line-height:1.55; color:var(--ink) }
+.v2-head h1 { font-size:clamp(30px,4vw,44px); margin:6px 0; letter-spacing:-.04em }
+.v2-card { background:white; padding:clamp(16px,3vw,32px); border:1px solid #dbe5e7; border-radius:20px; box-shadow:0 5px 14px #10213305 }
+.v2 h2 { font:800 23px/1.3 "Manrope Variable",sans-serif; margin:0 0 10px; letter-spacing:-.025em }
+.v2 .v2-flex+h2 { margin-top:30px }
+.v2 p { margin:8px 0 16px; color:var(--muted) }
+.v2 a { color:var(--teal); text-decoration:underline; text-underline-offset:3px }
+.v2 label { display:grid; min-width:0; gap:6px; margin-top:12px; font-weight:600; font-size:14px }
+.v2 input,.v2 textarea { font:inherit; font-weight:400; width:100%; min-width:0; color:var(--ink); border:1px solid #8898a7; padding:11px; border-radius:10px; background:white }
+.v2 textarea,.v2-row span { font:13px/1.6 "JetBrains Mono Variable",monospace }
+.v2-flex,.v2-row { display:flex; flex-wrap:wrap; align-items:end; gap:14px }
+.v2-wide { flex:1 1 260px }
+.v2-row { border-top:1px solid #dbe5e7; padding:14px 0; align-items:center; justify-content:space-between; font-size:14px }
+.v2-row span { min-width:0 }
+.v2-flex { margin-bottom:14px }
+.v2 .btn { min-height:44px; white-space:normal }
+.v2 button:disabled { opacity:.58; cursor:not-allowed }
+.v2 [role=alert],.v2-warning { padding:12px; background:#fff3e6; color:#863406; border-radius:10px }
+.v2-warning button { margin:6px }
+.v2-proof { background:var(--navy); color:white }
+.v2-proof h2 { margin-top:10px }
+.v2-proof p { color:var(--on-navy) }
+.v2-proof a,.v2-proof .caption { color:var(--mint) }
+.vault-print { display:none }
+@media print {
+  body:has(.v2) #root,.v2 { display:none!important }
+  .vault-print { display:block; overflow-wrap:anywhere; padding:6mm }
+}

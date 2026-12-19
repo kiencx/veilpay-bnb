@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronRight, CircleAlert, Coins, FileText, FlaskConical,
   Landmark, LayoutDashboard, LoaderCircle, LockKeyhole, Menu, ReceiptText, RefreshCw, ShieldCheck,
@@ -14,6 +14,8 @@ import { useWalletWaitHint } from './useWalletWaitHint'
 import { EmployeePortal } from './employee'
 import { Payroll } from './payroll'
 import { detailPeriod, docs, employee, employees, employerPage, newPayroll, pageTitle, payroll, treasury } from './payrollRoutes'
+
+const VaultPage = lazy(() => import('./vaultPage'))
 
 function WalletAlert({ wallet, icon }: { wallet: WalletState, icon?: boolean }) {
   const waitHint = useWalletWaitHint(wallet.awaitingWallet ? 'Confirm wallet request' : '')
@@ -82,6 +84,7 @@ function Sidebar({ path, close }: { path: string, close?: () => void }) {
       <a href={newPayroll} aria-current={current === newPayroll ? 'page' : undefined}><Plus /> New payroll</a>
       <a href={employees} aria-current={current === employees ? 'page' : undefined}><Users /> Employees</a>
       <a href={payroll} aria-current={current === payroll ? 'page' : undefined}><CalendarDays /> Payroll history</a>
+      <a href="/app/vault" aria-current={current === '/app/vault' ? 'page' : undefined}><ShieldCheck /> Monthly vault</a>
       <a href={treasury} aria-current={current === treasury ? 'page' : undefined}><Landmark /> Treasury</a>
       <a href={employee} aria-current={current === employee ? 'page' : undefined}><FileLock2 /> Employee portal</a>
       <span className="caption">Recorded test run</span>
@@ -308,7 +311,7 @@ export function Workspace({ initialPath }: { initialPath: string }) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const link = event.target instanceof Element && event.target.closest('a')
     if (!link || link.target || link.download || link.origin !== location.origin || link.hash || link.search) return
-    if (link.pathname === '/app' || link.pathname === employee || employerPage(link.pathname)) {
+    if (link.pathname === '/app/vault' || link.pathname === '/app' || link.pathname === employee || employerPage(link.pathname)) {
       event.preventDefault()
       navigate(link.pathname)
     }
@@ -323,7 +326,8 @@ export function Workspace({ initialPath }: { initialPath: string }) {
       </header>
       <main id="main-content" tabIndex={-1} ref={setMain}>
         <WalletAlert wallet={wallet} icon />
-        {path === employee ? <EmployeePortal wallet={wallet} /> :
+        {path === '/app/vault' ? <Suspense fallback={<p role="status">Loading vault…</p>}><VaultPage wallet={wallet} /></Suspense> :
+          path === employee ? <EmployeePortal wallet={wallet} /> :
           employer ? <Payroll path={path} navigate={navigate} wallet={wallet} /> : <Dashboard wallet={wallet} />}
       </main>
     </div>
